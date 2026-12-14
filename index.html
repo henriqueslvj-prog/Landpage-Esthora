@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esthora — Sistema de gestão para esteticistas e clínicas de estética</title>
+<meta name="description" content="Agenda, clientes, anamnese digital, evolução com fotos, financeiro e estoque em um só lugar. Teste o Esthora grátis por 7 dias, sem cartão de crédito.">
+<meta name="theme-color" content="#082C1E">
+<link rel="canonical" href="https://esthora.site/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Esthora">
+<meta property="og:title" content="Esthora — Sua estética, mais organizada.">
+<meta property="og:description" content="Sistema de gestão para esteticistas e clínicas de estética. Teste grátis por 7 dias, sem cartão.">
+<meta property="og:image" content="https://esthora.site/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F5F0E3;font-family:'DM Sans',system-ui,sans-serif;color:#10261C;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%}
+a{color:#2F6E4E;text-decoration:none}a:hover{color:#1E4F37}
+:focus-visible{outline:2px solid #D6BA80;outline-offset:3px}
+.serif{font-family:'Crimson Pro',serif}
+@keyframes eUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes eFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes eGlow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.1)}}
+@keyframes eMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes eDraw{from{opacity:0;transform:scale(.92) rotate(-6deg)}to{opacity:.08;transform:none}}
+@keyframes eBar{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@keyframes ePulse{0%{box-shadow:0 0 0 0 rgba(111,191,147,.6)}100%{box-shadow:0 0 0 12px rgba(111,191,147,0)}}
+@keyframes eFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.e-up{animation:eUp 1s cubic-bezier(.2,.7,.2,1) both}
+.e-float{animation:eFloat 7s ease-in-out infinite}
+.e-bar{transform-origin:bottom;animation:eBar 1.4s cubic-bezier(.2,.7,.2,1) both}
+.e-dot{animation:ePulse 2s infinite}
+.e-fade{animation:eFade .5s ease both}
+.e-btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.e-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -14px rgba(8,44,30,.6)}
+.e-card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}
+.e-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(8,44,30,.45);border-color:#C9A96A}
+.e-tilt{transform:perspective(1800px) rotateY(-9deg) rotateX(5deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.e-tilt:hover{transform:none}
+.e-nav a{color:#E9E1CC}.e-nav a:hover{color:#D6BA80}
+.e-foot a{color:#B9C4BC}.e-foot a:hover{color:#D6BA80}
+.e-show-m{display:none}
+.e-tabs{scrollbar-width:none}.e-tabs::-webkit-scrollbar{display:none}
+.eyebrow{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:#8A6A2E;font-weight:600}
+.h2{margin:16px 0 0;font-family:'Crimson Pro',serif;font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:1.05;letter-spacing:-.8px}
+.tab{flex:none;padding:12px 20px;min-height:46px;border-radius:999px;font:600 15px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:all .3s ease;background:#fff;color:#10261C;border:1px solid #DCCFAE}
+.tab[aria-selected="true"]{background:#082C1E;color:#F5F0E3;border-color:#082C1E;box-shadow:0 12px 26px -14px rgba(8,44,30,.7)}
+.tog{display:inline-flex;align-items:center;padding:11px 20px;min-height:44px;border-radius:999px;border:0;font:600 14px 'DM Sans',sans-serif;cursor:pointer;transition:all .3s ease;background:transparent;color:#E9E1CC}
+.tog[aria-pressed="true"]{background:#F5F0E3;color:#082C1E}
+.plan{display:flex;flex-direction:column;padding:34px 30px;border-radius:26px;background:rgba(245,240,227,.04);color:#F5F0E3;border:1px solid rgba(245,240,227,.14)}
+.plan.hl{background:#D6BA80;color:#082C1E;border-color:#D6BA80;box-shadow:0 40px 80px -40px rgba(214,186,128,.55)}
+.plan .cta{display:block;text-align:center;margin-top:22px;padding:16px 20px;border-radius:999px;font-weight:600;font-size:16px;background:#F5F0E3;color:#082C1E}
+.plan.hl .cta{background:#082C1E;color:#F5F0E3}
+.plan .sep{height:1px;margin:26px 0 22px;background:rgba(245,240,227,.12)}.plan.hl .sep{background:rgba(8,44,30,.18)}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.plan li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.plan li svg{flex:none;margin-top:2px;opacity:.85}
+.faq{border-radius:18px;overflow:hidden;transition:all .3s ease;background:#fff;border:1px solid #E8E0CC}
+.faq.open{border-color:#C9A96A;box-shadow:0 24px 50px -32px rgba(8,44,30,.45)}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;background:none;border:0;cursor:pointer;text-align:left;font:600 17px 'DM Sans',sans-serif;color:#10261C;min-height:64px}
+.faq .ic{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .35s ease;background:#F5F0E3;color:#10261C}
+.faq.open .ic{background:#082C1E;color:#D6BA80;transform:rotate(45deg)}
+.faq .ans{display:none;margin:0;padding:0 24px 22px;font-size:16px;line-height:1.65;color:#4A5A50}
+.faq.open .ans{display:block;animation:eFade .45s ease both}
+.cmp td,.cmp th{border-bottom:1px solid rgba(245,240,227,.07)}
+.cmp td{text-align:center;padding:14px 16px;color:#E9E1CC}
+.cmp tbody th{text-align:left;padding:14px 26px;font-weight:400;color:#E9E1CC}
+.cmp .no{color:#5F7A6B}
+@supports (animation-timeline:view()){.rv{animation:eUp linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.rv-js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv-js .rv.in{opacity:1;transform:none}
+@media (max-width:920px){
+.e-hide-m{display:none!important}.e-show-m{display:flex}
+.e-wrap{padding-left:20px!important;padding-right:20px!important}
+.e-sec{padding-top:84px!important;padding-bottom:84px!important}
+.e-tilt{transform:none}.e-stage{height:auto!important;padding-top:8px}.e-main{position:relative!important;inset:auto!important}
+.e-tabs{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 6px}
+.e-panel{padding:26px!important}.stat-v{font-size:15px!important}.e-hero{padding-top:36px!important;padding-bottom:72px!important}.e-foot-pad{padding-bottom:110px!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="e-nav" style="position: sticky; top: 0; z-index: 50; background: rgba(8,44,30,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(214,186,128,.14)">
+<div class="e-wrap" style="max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#topo" style="display: flex; align-items: center; gap: 11px" aria-label="Esthora, início">
+<img src="assets/esthora-simbolo.png" alt="" width="26" style="width: 26px; height: auto">
+<span class="serif" style="font-size: 28px; color: #F5F0E3">Est<span style="color: #6FBF93">hora</span></span>
+</a>
+<nav class="e-hide-m" aria-label="Seções" style="display: flex; align-items: center; gap: 34px; font-size: 15px">
+<a href="#recursos">Recursos</a><a href="#para-quem">Para quem é</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a class="e-hide-m js-app" href="https://esthora.site/" style="padding: 12px 16px; font-size: 15px; font-weight: 500">Entrar</a>
+<a class="e-btn e-hide-m js-app" href="https://esthora.site/" style="padding: 12px 22px; border-radius: 999px; background: #D6BA80; color: #082C1E; font-size: 15px; font-weight: 600">Teste grátis</a>
+<button type="button" id="menuBtn" class="e-show-m" aria-expanded="false" aria-controls="menuM" aria-label="Abrir menu" style="width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(245,240,227,.2); background: transparent; color: #F5F0E3; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+</button>
+</div>
+</div>
+<div id="menuM" hidden style="flex-direction: column; gap: 4px; padding: 8px 20px 22px; border-top: 1px solid rgba(214,186,128,.14)">
+<a href="#recursos" style="padding: 14px 4px; font-size: 18px; border-bottom: 1px solid rgba(245,240,227,.08)">Recursos</a>
+<a href="#para-quem" style="padding: 14px 4px; font-size: 18px; border-bottom: 1px solid rgba(245,240,227,.08)">Para quem é</a>
+<a href="#planos" style="padding: 14px 4px; font-size: 18px; border-bottom: 1px solid rgba(245,240,227,.08)">Planos</a>
+<a href="#duvidas" style="padding: 14px 4px; font-size: 18px; border-bottom: 1px solid rgba(245,240,227,.08)">Dúvidas</a>
+<a class="js-app" href="https://esthora.site/" style="padding: 14px 4px; font-size: 18px">Entrar na minha conta</a>
+</div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="topo" style="position: relative; background: #082C1E; color: #F5F0E3; overflow: hidden">
+<div style="position: absolute; width: 760px; height: 760px; right: -180px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(63,138,98,.6), rgba(8,44,30,0) 65%); animation: eGlow 9s ease-in-out infinite" aria-hidden="true"></div>
+<div style="position: absolute; width: 560px; height: 560px; left: -220px; bottom: -240px; border-radius: 50%; background: radial-gradient(circle, rgba(214,186,128,.24), rgba(8,44,30,0) 65%); animation: eGlow 11s ease-in-out infinite" aria-hidden="true"></div>
+<div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(245,240,227,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245,240,227,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%)" aria-hidden="true"></div>
+<img src="assets/esthora-simbolo.png" alt="" aria-hidden="true" style="position: absolute; left: 30%; top: 40px; width: 600px; height: auto; opacity: .08; animation: eDraw 2.6s ease-out both; pointer-events: none">
+
+<div class="e-wrap e-hero" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 72px 32px 110px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 440px; min-width: 0">
+<div class="e-up" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px; background: rgba(245,240,227,.07); border: 1px solid rgba(214,186,128,.3); font-size: 13px; color: #E9E1CC">
+<span class="e-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #6FBF93"></span>Gestão completa para esteticistas e clínicas
+</div>
+<h1 class="e-up serif" style="margin: 26px 0 0; font-weight: 400; font-size: clamp(50px, 6.6vw, 96px); line-height: .96; letter-spacing: -1.8px; animation-delay: .1s">Sua estética,<br>mais <em style="color: #D6BA80; font-style: italic">organizada</em>.</h1>
+<p class="e-up" style="margin: 28px 0 0; max-width: 520px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.62; color: #C9D3CC; animation-delay: .2s">Agenda, clientes, anamnese, evolução com fotos, financeiro e estoque em um só lugar — com a elegância que o seu trabalho merece.</p>
+<div class="e-up" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; animation-delay: .3s">
+<a class="e-btn js-app" href="https://esthora.site/" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 30px; border-radius: 999px; background: #D6BA80; color: #082C1E; font-weight: 600; font-size: 17px">Testar grátis por 7 dias
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="e-btn" href="#recursos" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 28px; border-radius: 999px; border: 1px solid rgba(245,240,227,.28); color: #F5F0E3; font-weight: 500; font-size: 17px">Conhecer os recursos</a>
+</div>
+<div class="e-up" style="display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-size: 14px; color: #A9B8AE; animation-delay: .4s">
+<span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FBF93" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Sem cartão de crédito</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FBF93" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cancele quando quiser</span>
+<span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FBF93" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Computador e celular</span>
+</div>
+</div>
+
+<!-- prévia do produto (valores fictícios) -->
+<div class="e-up e-stage" aria-hidden="true" style="flex: 1 1 520px; min-width: 0; position: relative; height: 680px; animation-delay: .35s">
+<div class="e-main e-tilt" style="position: absolute; inset: 110px 10px 80px 30px; border-radius: 22px; background: #F7F3E9; color: #10261C; box-shadow: 0 60px 120px -40px rgba(0,0,0,.75), 0 0 0 1px rgba(214,186,128,.25); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #EDE5D0; border-bottom: 1px solid #E0D6BE">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #D9C9A3"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D9C9A3"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D9C9A3"></span>
+<span style="margin-left: 10px; flex: 1; max-width: 220px; padding: 5px 12px; border-radius: 8px; background: #F7F3E9; font-size: 11px; color: #5D6B62">esthora.site</span>
+</div>
+<div style="display: flex">
+<div class="e-hide-m" style="width: 58px; background: #0E3A27; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 0">
+<img src="assets/esthora-simbolo.png" alt="" style="width: 18px; height: auto">
+<span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(214,186,128,.28); display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D6BA80" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7FA08C" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7FA08C" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span>
+<span style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7FA08C" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg></span>
+</div>
+<div style="flex: 1; min-width: 0; padding: 20px 22px 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap">
+<div><div style="font-size: 11px; color: #5D6B62; letter-spacing: 1.4px; text-transform: uppercase">Quarta, 9 de dezembro</div>
+<div class="serif" style="font-size: 27px; margin-top: 2px; line-height: 1.1">Bom dia, Carla</div></div>
+<span style="font-size: 11px; padding: 6px 12px; border-radius: 999px; background: #0E3A27; color: #D6BA80; font-weight: 600">+ Novo atendimento</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px">
+<div style="padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E8E0CC"><div style="font-size: 10.5px; color: #5D6B62">Hoje</div><div class="stat-v" style="font-size: 20px; font-weight: 700; margin-top: 2px; white-space: nowrap">8 <span style="font-size: 11px; font-weight: 500; color: #5D6B62">atend.</span></div></div>
+<div style="padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E8E0CC"><div style="font-size: 10.5px; color: #5D6B62">Receita do mês</div><div class="stat-v" style="font-size: 20px; font-weight: 700; margin-top: 2px; color: #1E5A3C; white-space: nowrap">R$ 12.480</div></div>
+<div style="padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #E8E0CC"><div style="font-size: 10.5px; color: #5D6B62">Ticket médio</div><div class="stat-v" style="font-size: 20px; font-weight: 700; margin-top: 2px; white-space: nowrap">R$ 186</div></div>
+</div>
+<div id="agendaHero" style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px"></div>
+</div>
+</div>
+</div>
+<div class="e-float e-hide-m" style="position: absolute; right: -14px; top: 0; width: 220px; padding: 16px 18px; border-radius: 18px; background: #0E3A27; border: 1px solid rgba(214,186,128,.35); box-shadow: 0 30px 70px -25px rgba(0,0,0,.65); animation-delay: -3s">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; color: #A9B8AE; letter-spacing: 1px; text-transform: uppercase">Dezembro</span><span style="font-size: 11px; color: #6FBF93; font-weight: 700">+18%</span></div>
+<div class="serif" style="font-size: 30px; color: #D6BA80; margin-top: 4px">R$ 12.480,00</div>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 46px; margin-top: 10px">
+<span class="e-bar" style="flex: 1; height: 38%; border-radius: 4px; background: rgba(111,191,147,.35); animation-delay: .6s"></span>
+<span class="e-bar" style="flex: 1; height: 52%; border-radius: 4px; background: rgba(111,191,147,.45); animation-delay: .7s"></span>
+<span class="e-bar" style="flex: 1; height: 46%; border-radius: 4px; background: rgba(111,191,147,.5); animation-delay: .8s"></span>
+<span class="e-bar" style="flex: 1; height: 70%; border-radius: 4px; background: rgba(111,191,147,.65); animation-delay: .9s"></span>
+<span class="e-bar" style="flex: 1; height: 100%; border-radius: 4px; background: #D6BA80; animation-delay: 1s"></span>
+</div>
+</div>
+<div class="e-float e-hide-m" style="position: absolute; left: -6px; bottom: 0; width: 280px; padding: 15px 17px; border-radius: 18px; background: #fff; color: #10261C; box-shadow: 0 30px 70px -25px rgba(0,0,0,.6)">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 34px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg></span>
+<div><div style="font-size: 13px; font-weight: 700">Ana Clara confirmou</div><div style="font-size: 11.5px; color: #5D6B62">WhatsApp · agora há pouco</div></div>
+</div>
+<p style="margin: 10px 0 0; padding: 9px 11px; border-radius: 10px; background: #F0F7F2; font-size: 12.5px; line-height: 1.45; color: #33453B">Confirmado! Até amanhã às 9h para a limpeza de pele.</p>
+</div>
+<div class="e-float e-hide-m" style="position: absolute; right: 30px; bottom: 26px; padding: 10px 14px; border-radius: 14px; background: #fff; color: #10261C; box-shadow: 0 24px 50px -20px rgba(0,0,0,.55); display: flex; align-items: center; gap: 10px; animation-delay: -5s">
+<span style="width: 30px; height: 30px; border-radius: 9px; background: #F4EBD6; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A6A2E" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg></span>
+<div style="font-size: 12px; line-height: 1.3"><b>Sessão 8</b> adicionada<br><span style="color: #5D6B62">Evolução · Juliana</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAIXA DE MÓDULOS -->
+<div style="background: #0E3A27; border-top: 1px solid rgba(214,186,128,.22); border-bottom: 1px solid rgba(214,186,128,.22); overflow: hidden; padding: 20px 0" aria-label="Módulos: agenda, clientes, anamnese digital, evolução com fotos, financeiro, estoque, pacotes, precificação e lembretes por WhatsApp">
+<div id="marquee" aria-hidden="true" style="display: flex; width: max-content; animation: eMarq 45s linear infinite"></div>
+</div>
+
+<!-- POR QUE -->
+<section class="e-wrap e-sec" style="max-width: 1240px; margin: 0 auto; padding: 130px 32px 50px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0">
+<div class="eyebrow">Por que o Esthora</div>
+<h2 class="h2" style="font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04">Menos papel, menos planilhas, <em style="color: #2F6E4E">mais tempo para as clientes.</em></h2>
+</div>
+<p style="margin: 0; flex: 1 1 320px; max-width: 420px; font-size: 18px; line-height: 1.65; color: #4A5A50">Tudo o que hoje está espalhado entre caderno, galeria do celular e conversas do WhatsApp passa a morar em um só lugar.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 56px">
+<div class="e-card rv" style="padding: 30px; border-radius: 22px; background: #fff; border: 1px solid #E8E0CC">
+<span class="serif" style="width: 46px; height: 46px; border-radius: 14px; background: #082C1E; display: flex; align-items: center; justify-content: center; color: #D6BA80; font-size: 22px; font-style: italic">01</span>
+<p style="margin: 22px 0 0; font-size: 15px; line-height: 1.55; color: #6B776F; text-decoration: line-through; text-decoration-color: rgba(138,106,46,.45)">Agenda no caderno e confirmação uma a uma no WhatsApp.</p>
+<p class="serif" style="margin: 10px 0 0; font-size: 25px; line-height: 1.22">Agenda organizada e lembretes prontos para enviar.</p>
+</div>
+<div class="e-card rv" style="padding: 30px; border-radius: 22px; background: #fff; border: 1px solid #E8E0CC">
+<span class="serif" style="width: 46px; height: 46px; border-radius: 14px; background: #082C1E; display: flex; align-items: center; justify-content: center; color: #D6BA80; font-size: 22px; font-style: italic">02</span>
+<p style="margin: 22px 0 0; font-size: 15px; line-height: 1.55; color: #6B776F; text-decoration: line-through; text-decoration-color: rgba(138,106,46,.45)">Fotos de antes e depois perdidas na galeria do celular.</p>
+<p class="serif" style="margin: 10px 0 0; font-size: 25px; line-height: 1.22">A evolução de cada cliente por data, em um clique.</p>
+</div>
+<div class="e-card rv" style="padding: 30px; border-radius: 22px; background: #fff; border: 1px solid #E8E0CC">
+<span class="serif" style="width: 46px; height: 46px; border-radius: 14px; background: #082C1E; display: flex; align-items: center; justify-content: center; color: #D6BA80; font-size: 22px; font-style: italic">03</span>
+<p style="margin: 22px 0 0; font-size: 15px; line-height: 1.55; color: #6B776F; text-decoration: line-through; text-decoration-color: rgba(138,106,46,.45)">Fim do mês sem saber quanto realmente sobrou.</p>
+<p class="serif" style="margin: 10px 0 0; font-size: 25px; line-height: 1.22">Receitas, despesas e estoque ligados a cada atendimento.</p>
+</div>
+</div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos" class="e-wrap e-sec" style="max-width: 1240px; margin: 0 auto; padding: 100px 32px 120px; scroll-margin-top: 76px">
+<div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto">
+<div class="eyebrow">Tudo em um só login</div>
+<h2 class="h2">Cada parte do seu atendimento, <em style="color: #2F6E4E">conectada.</em></h2>
+</div>
+<div id="tabs" class="e-tabs" role="tablist" aria-label="Recursos" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px"></div>
+<div id="panel" role="tabpanel" class="e-panel rv" style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center; margin-top: 30px; padding: 56px; border-radius: 32px; background: #082C1E; color: #F5F0E3; position: relative; overflow: hidden"></div>
+</section>
+
+<!-- DETALHES -->
+<section style="background: #EDE5D0">
+<div class="e-wrap e-sec" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 20px 48px; justify-content: space-between; align-items: flex-end">
+<h2 class="h2" style="margin: 0; flex: 1 1 520px; font-size: clamp(38px, 4.2vw, 58px)">Detalhes que fazem <em style="color: #2F6E4E">diferença no dia a dia.</em></h2>
+<p style="margin: 0; flex: 1 1 300px; max-width: 400px; font-size: 17px; line-height: 1.6; color: #4A5A50">Pensado com quem atende: rápido de usar entre um procedimento e outro.</p>
+</div>
+<div id="bento" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 52px"></div>
+</div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem" class="e-wrap e-sec" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; scroll-margin-top: 76px">
+<div class="rv" style="text-align: center; max-width: 720px; margin: 0 auto">
+<div class="eyebrow">Para quem é</div>
+<h2 class="h2">Do primeiro atendimento <em style="color: #2F6E4E">à clínica com equipe.</em></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 56px">
+<div class="e-card rv" style="padding: 40px; border-radius: 28px; background: #fff; border: 1px solid #E8E0CC">
+<div style="font-size: 13px; letter-spacing: 1.8px; text-transform: uppercase; color: #8A6A2E; font-weight: 600">Esteticista autônoma</div>
+<h3 class="serif" style="margin: 14px 0 0; font-weight: 400; font-size: 36px; line-height: 1.1">Seu consultório inteiro no bolso.</h3>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: #4A5A50">Agenda, fichas, fotos de evolução e financeiro organizados, para você atender mais e se preocupar menos.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px">
+<span style="padding: 8px 14px; border-radius: 999px; background: #F5F0E3; font-size: 14px">Essencial</span>
+<span style="padding: 8px 14px; border-radius: 999px; background: #F5F0E3; font-size: 14px">Profissional</span>
+</div>
+</div>
+<div class="e-card rv" style="padding: 40px; border-radius: 28px; background: #082C1E; color: #F5F0E3; border: 1px solid #082C1E">
+<div style="font-size: 13px; letter-spacing: 1.8px; text-transform: uppercase; color: #D6BA80; font-weight: 600">Clínica com equipe</div>
+<h3 class="serif" style="margin: 14px 0 0; font-weight: 400; font-size: 36px; line-height: 1.1">Cada pessoa vê só o que precisa.</h3>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: #C9D3CC">Convide sua equipe por e-mail e escolha o papel de cada uma. Os dados de saúde e o financeiro ficam protegidos.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(245,240,227,.06); border: 1px solid rgba(245,240,227,.1)"><span style="font-weight: 600; color: #D6BA80; width: 100px; font-size: 15px">Gestor(a)</span><span style="flex: 1 1 200px; font-size: 14.5px; line-height: 1.5; color: #C9D3CC">Acessa o dia a dia completo, inclusive financeiro, estoque e configurações.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(245,240,227,.06); border: 1px solid rgba(245,240,227,.1)"><span style="font-weight: 600; color: #D6BA80; width: 100px; font-size: 15px">Profissional</span><span style="flex: 1 1 200px; font-size: 14.5px; line-height: 1.5; color: #C9D3CC">Agenda, clientes, evolução com fotos e anamnese. Não vê o financeiro.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(245,240,227,.06); border: 1px solid rgba(245,240,227,.1)"><span style="font-weight: 600; color: #D6BA80; width: 100px; font-size: 15px">Recepção</span><span style="flex: 1 1 200px; font-size: 14.5px; line-height: 1.5; color: #C9D3CC">Agenda, clientes, pacotes e lembretes. Não vê dados de saúde nem o financeiro.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRIVACIDADE -->
+<section style="background: #EDE5D0">
+<div class="e-wrap e-sec" style="max-width: 1240px; margin: 0 auto; padding: 110px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div class="rv" style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 300px; height: 300px; max-width: 100%" aria-hidden="true">
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(47,110,78,.35); animation: eGlow 6s ease-in-out infinite"></div>
+<div style="position: absolute; inset: 38px; border-radius: 50%; border: 1px solid rgba(47,110,78,.3)"></div>
+<div style="position: absolute; inset: 76px; border-radius: 50%; background: #082C1E; display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 70px -30px rgba(8,44,30,.7)">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#D6BA80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2"/></svg>
+</div>
+</div>
+</div>
+<div class="rv" style="flex: 1 1 480px; min-width: 0">
+<div class="eyebrow">Privacidade de verdade</div>
+<h2 class="h2" style="font-size: clamp(36px, 4vw, 54px); line-height: 1.06">As fotos das suas clientes ficam <em style="color: #2F6E4E">no seu Google Drive.</em></h2>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 1.65; color: #4A5A50">As fotos de antes e depois são organizadas por cliente e data e guardadas no Drive da própria profissional. O Esthora só enxerga a pasta que ele mesmo cria — o restante do seu Drive não é visto nem alterado.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px">
+<span style="padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid #DCCFAE; font-size: 14px; font-weight: 500">Permissão mínima (drive.file)</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid #DCCFAE; font-size: 14px; font-weight: 500">Dados nunca vendidos</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid #DCCFAE; font-size: 14px; font-weight: 500">Desconecte quando quiser</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMO COMEÇAR -->
+<section class="e-wrap e-sec" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px">
+<div class="rv" style="text-align: center">
+<div class="eyebrow">Como começar</div>
+<h2 class="h2">Pronta para usar <em style="color: #2F6E4E">hoje mesmo.</em></h2>
+</div>
+<div id="passos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 56px"></div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" style="background: #082C1E; color: #F5F0E3; position: relative; overflow: hidden; scroll-margin-top: 76px">
+<img src="assets/esthora-simbolo.png" alt="" aria-hidden="true" style="position: absolute; right: -80px; top: 40px; width: 440px; height: auto; opacity: .05; pointer-events: none">
+<div class="e-wrap e-sec" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 120px 32px">
+<div class="rv" style="text-align: center">
+<div class="eyebrow" style="color: #D6BA80">Planos</div>
+<h2 class="h2">Escolha o plano ideal <em style="color: #D6BA80">para o seu momento.</em></h2>
+<p style="margin: 16px auto 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #C9D3CC">Comece com 7 dias grátis, sem cartão. Depois, pague no cartão ou no Pix e cancele quando quiser.</p>
+<div style="display: inline-flex; gap: 4px; padding: 5px; margin-top: 30px; border-radius: 999px; background: rgba(245,240,227,.07); border: 1px solid rgba(245,240,227,.14)">
+<button type="button" class="tog" data-ciclo="mensal" aria-pressed="true">Mensal</button>
+<button type="button" class="tog" data-ciclo="anual" aria-pressed="false">Anual <span style="margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #6FBF93; color: #082C1E; font-size: 11px">2 meses grátis</span></button>
+</div>
+</div>
+<div id="planosGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 52px; align-items: stretch"></div>
+
+<div class="rv" style="margin-top: 56px; border-radius: 24px; border: 1px solid rgba(245,240,227,.14); background: rgba(245,240,227,.03); overflow-x: auto">
+<table class="cmp" style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px">
+<caption class="serif" style="text-align: left; padding: 22px 26px 6px; font-size: 26px; color: #F5F0E3">Compare os planos</caption>
+<thead><tr>
+<th scope="col" style="text-align: left; padding: 16px 26px; font-weight: 500; color: #A9B8AE; border-bottom: 1px solid rgba(245,240,227,.12)">Recurso</th>
+<th scope="col" style="padding: 16px; font-weight: 600; border-bottom: 1px solid rgba(245,240,227,.12)">Essencial</th>
+<th scope="col" style="padding: 16px; font-weight: 600; color: #D6BA80; border-bottom: 1px solid rgba(245,240,227,.12)">Profissional</th>
+<th scope="col" style="padding: 16px; font-weight: 600; border-bottom: 1px solid rgba(245,240,227,.12)">Clínica</th>
+</tr></thead>
+<tbody id="cmpBody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- DÚVIDAS -->
+<section id="duvidas" class="e-wrap e-sec" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 40px 72px; scroll-margin-top: 76px">
+<div class="rv" style="flex: 1 1 320px; min-width: 0">
+<div class="eyebrow">Dúvidas frequentes</div>
+<h2 class="h2" style="font-size: clamp(38px, 4.2vw, 56px)">Antes de <em style="color: #2F6E4E">começar.</em></h2>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.65; color: #4A5A50; max-width: 360px">Ficou alguma dúvida? Escreva para <a href="mailto:contato@esthora.site" style="font-weight: 600">contato@esthora.site</a>.</p>
+</div>
+<div id="faqList" style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px"></div>
+</section>
+
+<!-- CHAMADA FINAL -->
+<section class="e-wrap" style="padding: 0 32px 110px">
+<div class="rv" style="max-width: 1240px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 34px; background: #082C1E; color: #F5F0E3; padding: clamp(64px, 8vw, 104px) clamp(24px, 4vw, 48px); text-align: center">
+<div style="position: absolute; width: 680px; height: 680px; left: 50%; top: -380px; margin-left: -340px; border-radius: 50%; background: radial-gradient(circle, rgba(214,186,128,.32), rgba(8,44,30,0) 65%); animation: eGlow 8s ease-in-out infinite" aria-hidden="true"></div>
+<div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(245,240,227,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245,240,227,.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%)" aria-hidden="true"></div>
+<img class="e-float" src="assets/esthora-simbolo.png" alt="" style="position: relative; width: 56px; height: auto">
+<h2 class="serif" style="position: relative; margin: 24px auto 0; max-width: 820px; font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -1px">Sua agenda cheia, sua rotina <em style="color: #D6BA80">leve.</em></h2>
+<p style="position: relative; margin: 20px auto 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #C9D3CC">Crie sua conta agora e use o Esthora completo por 7 dias. Sem cartão de crédito.</p>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px">
+<a class="e-btn js-app" href="https://esthora.site/" style="display: inline-flex; align-items: center; gap: 10px; padding: 19px 34px; border-radius: 999px; background: #D6BA80; color: #082C1E; font-weight: 600; font-size: 18px">Testar grátis por 7 dias
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="e-btn" href="#planos" style="display: inline-flex; align-items: center; padding: 19px 30px; border-radius: 999px; border: 1px solid rgba(245,240,227,.28); color: #F5F0E3; font-weight: 500; font-size: 18px">Ver planos</a>
+</div>
+</div>
+</section>
+</main>
+
+<!-- RODAPÉ -->
+<footer class="e-foot" style="background: #061F15; color: #B9C4BC">
+<div class="e-wrap" style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+<div style="flex: 1 1 280px; max-width: 360px">
+<div style="display: flex; align-items: center; gap: 11px">
+<img src="assets/esthora-simbolo.png" alt="" style="width: 26px; height: auto">
+<span class="serif" style="font-size: 28px; color: #F5F0E3">Est<span style="color: #6FBF93">hora</span></span>
+</div>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.6">Sistema de gestão para esteticistas e clínicas de estética. Sua estética, mais organizada.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<span style="font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: #D6BA80; font-weight: 600">Produto</span>
+<a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a class="js-app" href="https://esthora.site/">Entrar</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<span style="font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; color: #D6BA80; font-weight: 600">Institucional</span>
+<a href="https://esthora.site/sobre.html">Sobre o Esthora</a><a href="https://esthora.site/privacidade.html">Privacidade</a><a href="https://esthora.site/termos.html">Termos de uso</a><a href="mailto:contato@esthora.site">contato@esthora.site</a>
+</div>
+</div>
+</div>
+<div class="e-foot-pad" style="border-top: 1px solid rgba(245,240,227,.08); text-align: center; padding: 22px 20px; font-size: 13px">© 2026 Esthora · Gestão para profissionais de estética</div>
+</footer>
+
+<!-- barra fixa no celular -->
+<div class="e-show-m" style="position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; padding: 10px 10px 10px 18px; border-radius: 20px; background: rgba(8,44,30,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); align-items: center; justify-content: space-between; gap: 12px; color: #F5F0E3">
+<div style="font-size: 13px; line-height: 1.3"><b style="font-size: 14px">7 dias grátis</b><br><span style="color: #A9B8AE">Sem cartão de crédito</span></div>
+<a class="js-app" href="https://esthora.site/" style="padding: 14px 20px; border-radius: 14px; background: #D6BA80; color: #082C1E; font-weight: 700; font-size: 15px; white-space: nowrap">Começar agora</a>
+</div>
+
+<script>
+(function () {
+  /* ============ CONFIGURAÇÃO ============
+     Endereço do sistema (login / teste grátis).
+     Se a landing ocupar esthora.site e o sistema for para outro endereço
+     (ex.: https://app.esthora.site/), troque só esta linha. */
+  var APP_URL = 'https://esthora.site/';
+
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var check = function (c, sw) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="' + (c || 'currentColor') + '" stroke-width="' + (sw || 2.4) + '" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'; };
+
+  document.querySelectorAll('.js-app').forEach(function (a) { a.href = APP_URL; });
+
+  /* menu do celular */
+  var menuBtn = $('#menuBtn'), menu = $('#menuM');
+  function setMenu(open) { menu.hidden = !open; menu.style.display = open ? 'flex' : ''; menuBtn.setAttribute('aria-expanded', open); }
+  menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 920) setMenu(false); });
+
+  /* prévia da agenda (dados fictícios) */
+  var agenda = [
+    ['09:00', 'Ana Clara Souza', 'Limpeza de pele profunda', 'Confirmado', '#3F8A62', '#E3EFE6', '#1E5A3C'],
+    ['10:30', 'Juliana Melo', 'Drenagem linfática', 'Confirmado', '#3F8A62', '#E3EFE6', '#1E5A3C'],
+    ['13:00', 'Patrícia Lima', 'Peeling químico', 'Aguardando', '#C9A96A', '#F4EBD6', '#7A5A1E'],
+    ['15:00', 'Renata Alves', 'Radiofrequência facial', 'Confirmado', '#3F8A62', '#E3EFE6', '#1E5A3C']
+  ];
+  $('#agendaHero').innerHTML = agenda.map(function (a) {
+    return '<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #E8E0CC">' +
+      '<span style="font-size:12px;font-weight:700;width:40px;color:#2F6E4E">' + a[0] + '</span>' +
+      '<span style="width:3px;height:30px;border-radius:3px;background:' + a[4] + '"></span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + a[1] + '</div><div style="font-size:11.5px;color:#5D6B62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + a[2] + '</div></div>' +
+      '<span style="font-size:10.5px;padding:4px 9px;border-radius:999px;background:' + a[5] + ';color:' + a[6] + ';font-weight:600;white-space:nowrap">' + a[3] + '</span></div>';
+  }).join('');
+
+  /* faixa de módulos */
+  var mods = ['Agenda', 'Clientes', 'Anamnese digital', 'Evolução com fotos', 'Financeiro', 'Estoque', 'Pacotes', 'Precificação', 'Lembretes por WhatsApp'];
+  $('#marquee').innerHTML = mods.concat(mods).map(function (m) {
+    return '<span class="serif" style="display:flex;align-items:center;gap:28px;padding-right:28px;font-size:25px;font-style:italic;color:#E9E1CC;white-space:nowrap">' + m + '<span style="width:6px;height:6px;border-radius:50%;background:#D6BA80"></span></span>';
+  }).join('');
+
+  /* recursos em abas (valores fictícios nas prévias) */
+  var R = [
+    { label: 'Agenda', titulo: 'Uma agenda que confirma por você.', texto: 'Atendimentos por dia ou por mês, por profissional, com o status de cada horário. Os lembretes saem prontos para o WhatsApp da cliente.', itens: ['Visão por dia, semana e mês', 'Agenda separada por profissional', 'Confirmações e lembretes por WhatsApp'], mt: 'Amanhã · 10 de dez.', tag: '7 atendimentos', k: ['Confirmados', '6 de 7', 'Horários livres', '3'], l: [['09:00 · Ana Clara', 'Confirmado'], ['10:30 · Juliana Melo', 'Lembrete enviado'], ['14:00 · Patrícia Lima', 'Confirmado'], ['16:00 · Renata Alves', 'Confirmado']] },
+    { label: 'Clientes e anamnese', titulo: 'A ficha completa, sem papel.', texto: 'Cadastro completo de cada cliente e ficha de anamnese digital, com histórico de versões e PDF pronto para imprimir ou enviar.', itens: ['Anamnese digital personalizável', 'Histórico de versões da ficha', 'Exportação em PDF'], mt: 'Ana Clara Souza', tag: 'Cliente desde 2025', k: ['Atendimentos', '14', 'Total gasto', 'R$ 2.340'], l: [['Ficha de anamnese', 'Versão 3'], ['Última atualização', '02/12/2026'], ['Próximo atendimento', '10/12 · 09h'], ['Documento', 'Baixar PDF']] },
+    { label: 'Evolução com fotos', pro: true, titulo: 'O antes e depois, organizado.', texto: 'Fotos de evolução separadas por cliente e por data, para mostrar o resultado do tratamento com clareza — guardadas no seu próprio Google Drive.', itens: ['Linha do tempo por cliente', 'Comparação de antes e depois', 'Fotos guardadas no seu Drive'], mt: 'Evolução · Juliana', tag: 'Google Drive', k: ['Sessões', '8 de 10', 'Fotos', '24'], l: [['Sessão 1', '14/10 · 3 fotos'], ['Sessão 4', '11/11 · 3 fotos'], ['Sessão 7', '02/12 · 3 fotos'], ['Sessão 8', '09/12 · 3 fotos']] },
+    { label: 'Financeiro', titulo: 'Saiba quanto entra e quanto sai.', texto: 'Receitas e despesas ligadas aos atendimentos, para fechar o mês sem planilha e enxergar o que realmente dá lucro.', itens: ['Receitas e despesas em um painel', 'Lançamentos ligados à agenda', 'O resultado do mês em segundos'], mt: 'Dezembro de 2026', tag: '+18% vs. nov.', k: ['Receitas', 'R$ 12.480', 'Despesas', 'R$ 3.215'], l: [['Limpeza de pele (24)', 'R$ 3.840'], ['Drenagem linfática (18)', 'R$ 2.700'], ['Pacotes vendidos (6)', 'R$ 4.200'], ['Saldo do mês', 'R$ 9.265']] },
+    { label: 'Estoque e precificação', pro: true, titulo: 'Preço certo, produto na prateleira.', texto: 'Controle o consumo de produtos em cada procedimento e calcule o preço ideal de cada serviço com base no que ele custa e nos preços da sua região.', itens: ['Consumo de produtos por procedimento', 'Alerta de produtos acabando', 'Precificação com pesquisa regional'], mt: 'Limpeza de pele', tag: 'Precificação', k: ['Preço sugerido', 'R$ 160', 'Custo por sessão', 'R$ 38'], l: [['Sérum vitamina C', '3 un. · repor'], ['Máscara de argila', '8 un.'], ['Ácido hialurônico', '2 un. · repor'], ['Margem do serviço', '76%']] },
+    { label: 'Pacotes', pro: true, titulo: 'Pacotes que se controlam sozinhos.', texto: 'Venda pacotes de sessões e acompanhe quantas já foram usadas e quantas faltam, sem anotações soltas.', itens: ['Sessões usadas e restantes', 'Pacotes vinculados à cliente', 'Tudo ligado ao financeiro'], mt: 'Pacotes ativos', tag: '12 clientes', k: ['Em aberto', 'R$ 6.840', 'Sessões restantes', '41'], l: [['Drenagem · Renata', '6 de 10'], ['Limpeza · Ana Clara', '2 de 4'], ['Peeling · Patrícia', '1 de 3'], ['Radiofrequência · Bia', '5 de 8']] }
+  ];
+  var tab = 0, clicked = false, tabsEl = $('#tabs'), panel = $('#panel');
+  tabsEl.innerHTML = R.map(function (r, i) { return '<button type="button" class="tab" role="tab" id="tab' + i + '" aria-controls="panel" data-i="' + i + '">' + r.label + '</button>'; }).join('');
+  function renderTab() {
+    var r = R[tab];
+    tabsEl.querySelectorAll('.tab').forEach(function (b, i) { b.setAttribute('aria-selected', i === tab); b.tabIndex = i === tab ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', 'tab' + tab);
+    panel.innerHTML =
+      '<div style="position:absolute;width:520px;height:520px;right:-140px;bottom:-240px;border-radius:50%;background:radial-gradient(circle,rgba(63,138,98,.55),rgba(8,44,30,0) 65%)" aria-hidden="true"></div>' +
+      '<div class="e-fade" style="flex:1 1 360px;min-width:0;position:relative">' +
+        '<div style="display:flex;align-items:center;gap:12px"><span class="serif" style="font-style:italic;font-size:20px;color:#D6BA80">0' + (tab + 1) + '</span><span style="width:36px;height:1px;background:rgba(214,186,128,.5)"></span><span style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#D6BA80;font-weight:600">' + r.label + '</span></div>' +
+        '<h3 class="serif" style="margin:16px 0 0;font-weight:400;font-size:clamp(32px,3.2vw,44px);line-height:1.08">' + r.titulo + '</h3>' +
+        '<p style="margin:16px 0 0;font-size:17px;line-height:1.65;color:#C9D3CC">' + r.texto + '</p>' +
+        '<div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">' + r.itens.map(function (i) { return '<div style="display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#E9E1CC"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:rgba(214,186,128,.16);display:flex;align-items:center;justify-content:center;margin-top:1px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D6BA80" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>' + i + '</div>'; }).join('') + '</div>' +
+        (r.pro ? '<div style="display:inline-flex;margin-top:24px;padding:7px 13px;border-radius:999px;border:1px solid rgba(214,186,128,.4);font-size:12.5px;color:#D6BA80">Incluído a partir do plano Profissional</div>' : '') +
+      '</div>' +
+      '<div class="e-fade" style="flex:1 1 360px;min-width:0;position:relative;animation-delay:.08s" aria-hidden="true"><div style="padding:22px;border-radius:22px;background:#F7F3E9;color:#10261C;box-shadow:0 40px 90px -40px rgba(0,0,0,.75)">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="serif" style="font-size:24px">' + r.mt + '</span><span style="font-size:11.5px;padding:5px 11px;border-radius:999px;background:#E3EFE6;color:#1E5A3C;font-weight:600;white-space:nowrap">' + r.tag + '</span></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px">' +
+          '<div style="padding:14px;border-radius:14px;background:#0E3A27;color:#F5F0E3"><div style="font-size:11px;color:#A9B8AE">' + r.k[0] + '</div><div class="serif" style="font-size:28px;color:#D6BA80;margin-top:2px">' + r.k[1] + '</div></div>' +
+          '<div style="padding:14px;border-radius:14px;background:#fff;border:1px solid #E8E0CC"><div style="font-size:11px;color:#5D6B62">' + r.k[2] + '</div><div class="serif" style="font-size:28px;margin-top:2px">' + r.k[3] + '</div></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">' + r.l.map(function (l) { return '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border-radius:13px;background:#fff;border:1px solid #E8E0CC;font-size:14px"><span style="font-weight:600;min-width:0">' + l[0] + '</span><span style="color:#2F6E4E;font-weight:600;white-space:nowrap">' + l[1] + '</span></div>'; }).join('') + '</div>' +
+      '</div></div>';
+  }
+  tabsEl.addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (!b) return; tab = +b.dataset.i; clicked = true; renderTab(); });
+  tabsEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    tab = (tab + (e.key === 'ArrowRight' ? 1 : R.length - 1)) % R.length; clicked = true; renderTab(); $('#tab' + tab).focus();
+  });
+  renderTab();
+  setInterval(function () { if (!clicked && !document.hidden) { tab = (tab + 1) % R.length; renderTab(); } }, 6500);
+
+  /* detalhes */
+  var bento = [
+    ['Lembretes por WhatsApp', 'Mensagens de confirmação prontas para a cliente, sem digitar tudo de novo a cada atendimento.', 'M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z'],
+    ['Pesquisa de preços da região', 'Compare seus valores com a sua região e defina o preço de cada procedimento com segurança.', 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
+    ['Instale como aplicativo', 'Adicione o Esthora à tela inicial do celular e abra com um toque, como um app.', 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2'],
+    ['Busca rápida', 'Encontre qualquer cliente, atendimento ou tela em segundos com o atalho Ctrl K.', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5'],
+    ['Modo claro e escuro', 'Visual elegante de dia e confortável à noite, do jeito que você preferir.', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'],
+    ['Ficha em PDF', 'Gere a anamnese em PDF para imprimir, assinar ou enviar para a cliente.', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h4']
+  ];
+  $('#bento').innerHTML = bento.map(function (b) {
+    return '<div class="e-card rv" style="padding:28px;border-radius:22px;background:#F7F3E9;border:1px solid #DCCFAE;display:flex;flex-direction:column;gap:14px;min-height:190px">' +
+      '<span style="width:48px;height:48px;border-radius:14px;background:#082C1E;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D6BA80" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + b[2] + '"/></svg></span>' +
+      '<h3 style="margin:6px 0 0;font-size:19px;font-weight:600">' + b[0] + '</h3><p style="margin:0;font-size:15px;line-height:1.6;color:#4A5A50">' + b[1] + '</p></div>';
+  }).join('');
+
+  /* passos */
+  var passos = [
+    ['01', 'Crie sua conta', 'Em poucos minutos e sem cartão de crédito. Seus 7 dias grátis começam na hora.'],
+    ['02', 'Cadastre serviços e clientes', 'Adicione procedimentos, valores e clientes. Conecte o Google Drive para guardar as fotos.'],
+    ['03', 'Atenda com tranquilidade', 'Agenda, fichas, fotos e financeiro trabalham juntos enquanto você cuida das suas clientes.']
+  ];
+  $('#passos').innerHTML = passos.map(function (p) {
+    return '<div class="e-card rv" style="position:relative;padding:34px 30px;border-radius:22px;background:#fff;border:1px solid #E8E0CC;overflow:hidden">' +
+      '<div class="serif" style="position:absolute;right:18px;top:6px;font-size:110px;line-height:1;color:#F1EAD8;font-style:italic" aria-hidden="true">' + p[0] + '</div>' +
+      '<span style="position:relative;display:inline-flex;padding:6px 12px;border-radius:999px;background:#082C1E;color:#D6BA80;font-size:12px;font-weight:700;letter-spacing:1px">PASSO ' + p[0] + '</span>' +
+      '<h3 style="position:relative;margin:22px 0 0;font-size:21px;font-weight:600">' + p[1] + '</h3><p style="position:relative;margin:10px 0 0;font-size:16px;line-height:1.6;color:#5D6B62">' + p[2] + '</p></div>';
+  }).join('');
+
+  /* planos — mesmos valores do sistema */
+  var P = [
+    { nome: 'Essencial', para: 'Para quem está começando', m: '39,90', y: '399', eq: '33,25', itens: ['1 profissional', 'Agenda, clientes e lembretes', 'Ficha de anamnese digital', 'Financeiro básico'] },
+    { nome: 'Profissional', para: 'O mais completo para o dia a dia', m: '69,90', y: '699', eq: '58,25', hl: true, itens: ['Tudo do Essencial', 'Evolução com fotos no Google Drive', 'Estoque e pacotes', 'WhatsApp e lembretes automáticos', 'Precificação com pesquisa regional'] },
+    { nome: 'Clínica', para: 'Para equipes e clínicas', m: '149,90', y: '1.499', eq: '124,92', itens: ['Tudo do Profissional', '5 acessos (você + 4 da equipe)', 'Agenda por profissional', 'Papéis: gestor, profissional e recepção', 'Acesso extra por R$ 19,90/mês'] }
+  ];
+  var anual = false;
+  function renderPlanos() {
+    $('#planosGrid').innerHTML = P.map(function (p) {
+      return '<article class="plan e-card' + (p.hl ? ' hl' : '') + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px"><h3 class="serif" style="margin:0;font-weight:500;font-size:32px">' + p.nome + '</h3>' +
+        (p.hl ? '<span style="font-size:11.5px;padding:6px 12px;border-radius:999px;background:#082C1E;color:#D6BA80;font-weight:700;letter-spacing:.6px;white-space:nowrap">MAIS ESCOLHIDO</span>' : '') + '</div>' +
+        '<p style="margin:6px 0 0;font-size:15px;line-height:1.5;opacity:.82">' + p.para + '</p>' +
+        '<div style="margin-top:26px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><span style="font-size:16px;font-weight:600;opacity:.8">R$</span><span class="serif" style="font-size:58px;line-height:.9;letter-spacing:-1px">' + (anual ? p.y : p.m) + '</span><span style="font-size:15px;opacity:.75">' + (anual ? '/ano' : '/mês') + '</span></div>' +
+        '<div style="margin-top:8px;font-size:13.5px;min-height:20px;opacity:.8">' + (anual ? 'Equivale a R$ ' + p.eq + '/mês · 2 meses grátis' : 'ou R$ ' + p.y + ' no plano anual') + '</div>' +
+        '<a class="cta e-btn" href="' + APP_URL + '">Começar teste grátis</a><div class="sep"></div>' +
+        '<ul>' + p.itens.map(function (i) { return '<li>' + check() + i + '</li>'; }).join('') + '</ul></article>';
+    }).join('');
+    document.querySelectorAll('.tog').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.ciclo === 'anual') === anual); });
+  }
+  document.querySelectorAll('.tog').forEach(function (b) { b.addEventListener('click', function () { anual = b.dataset.ciclo === 'anual'; renderPlanos(); }); });
+  renderPlanos();
+
+  /* comparativo */
+  var Y = 'y', N = 'n';
+  var cmp = [
+    ['Agenda, clientes e lembretes', Y, Y, Y], ['Ficha de anamnese digital', Y, Y, Y], ['Financeiro', 'Básico', Y, Y],
+    ['Evolução com fotos no Google Drive', N, Y, Y], ['Estoque e pacotes', N, Y, Y], ['WhatsApp e lembretes automáticos', N, Y, Y],
+    ['Precificação com pesquisa regional', N, Y, Y], ['Acessos incluídos', '1', '1', '5'], ['Papéis de equipe e agenda por profissional', N, N, Y]
+  ];
+  $('#cmpBody').innerHTML = cmp.map(function (r) {
+    return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function (c) {
+      return '<td>' + (c === Y ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FBF93" stroke-width="2.6" role="img" aria-label="Incluído"><path d="M5 12l5 5L20 7"/></svg>' : c === N ? '<span class="no" aria-label="Não incluído">—</span>' : '<span style="font-size:14px">' + c + '</span>') + '</td>';
+    }).join('') + '</tr>';
+  }).join('');
+
+  /* dúvidas */
+  var F = [
+    ['Como funciona o teste grátis?', 'Você cria sua conta e usa o Esthora completo por 7 dias, sem informar cartão de crédito. No fim do período, escolhe o plano que faz sentido para você.'],
+    ['Posso cancelar quando quiser?', 'Sim. A assinatura pode ser cancelada a qualquer momento, sem multa e sem burocracia.'],
+    ['Quais formas de pagamento são aceitas?', 'Cartão de crédito e Pix, nos planos mensal ou anual. No anual você paga o equivalente a 10 meses e ganha 2.'],
+    ['Posso trocar de plano depois?', 'Sim. Você pode começar no Essencial e mudar para o Profissional ou para o Clínica quando precisar de mais recursos.'],
+    ['Funciona no celular?', 'Sim. O Esthora funciona no computador e no celular, direto no navegador, e pode ser instalado na tela inicial como um aplicativo.'],
+    ['As fotos das minhas clientes ficam seguras?', 'As fotos de evolução ficam no seu próprio Google Drive, em uma pasta criada pelo Esthora. O sistema só acessa essa pasta, e os dados nunca são vendidos nem usados para publicidade.'],
+    ['Tenho uma clínica com equipe. O Esthora serve para mim?', 'Sim. O plano Clínica inclui 5 acessos (você + 4 da equipe), agenda por profissional e papéis de gestor, profissional e recepção. Cada acesso extra custa R$ 19,90 por mês.'],
+    ['Preciso instalar alguma coisa?', 'Não. Basta acessar o Esthora, criar sua conta e começar a usar.']
+  ];
+  var faqList = $('#faqList');
+  faqList.innerHTML = F.map(function (f, i) {
+    return '<div class="faq' + (i === 0 ? ' open' : '') + '"><button type="button" aria-expanded="' + (i === 0) + '" aria-controls="faq' + i + '">' + esc(f[0]) +
+      '<span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>' +
+      '<p class="ans" id="faq' + i + '">' + esc(f[1]) + '</p></div>';
+  }).join('');
+  faqList.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var item = b.parentNode, open = !item.classList.contains('open');
+    faqList.querySelectorAll('.faq').forEach(function (x) { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    if (open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  });
+
+  /* dados estruturados (FAQ) para o Google */
+  var ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: F.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) });
+  document.head.appendChild(ld);
+
+  /* aparecer ao rolar: navegadores sem animação por rolagem (Safari, Firefox) */
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('rv-js');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Esthora","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Sistema de gestão para esteticistas e clínicas de estética: agenda, clientes, anamnese digital, evolução com fotos, financeiro e estoque.","offers":[{"@type":"Offer","name":"Essencial","price":"39.90","priceCurrency":"BRL"},{"@type":"Offer","name":"Profissional","price":"69.90","priceCurrency":"BRL"},{"@type":"Offer","name":"Clínica","price":"149.90","priceCurrency":"BRL"}]}
+</script>
+</body>
+</html>
